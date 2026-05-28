@@ -1,11 +1,12 @@
 "pdftk wrapper functions"
 import itertools
+from .config import PDFTK_COMMAND
 from subprocess import PIPE, run
 
 
 def inspect_pdf_fields(form_name):
     "inspect a pdf for fillable fields"
-    cmd = ["pdftk", form_name, "dump_data_fields", "output", "-"]
+    cmd = [PDFTK_COMMAND, form_name, "dump_data_fields", "output", "-"]
     p = run(cmd, stdout=PIPE, universal_newlines=True, check=True)
     num = itertools.count()
     fields = {}
