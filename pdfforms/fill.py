@@ -1,25 +1,24 @@
-"""
-Low-level library function to fill pdf forms.
+"""Low-level library function to fill pdf forms.
 
 .. note:: This function returns a generator.
 
     If you don’t iterate the results, it won’t do anything.
 """
-import os
 
-from typing import Iterator, Mapping
+import os
+from collections.abc import Iterator, Mapping
+from pathlib import Path
 
 from . import fdf, pdftk
 
 
 def fill_forms(
-    prefix: str,
+    output_prefix: Path,
     field_defs,
     data: Mapping[str, Mapping[str, str]],
     flatten: bool = True,
 ) -> Iterator[str]:
-    """
-    Fill pdf forms.
+    """Fill pdf forms.
 
     :param prefix: prefix for saving filled pdf files
     :param field_defs: field definitions dictionary loaded from `fields.json` file
@@ -28,7 +27,7 @@ def fill_forms(
     :return: a generator of filled form file names.
         Be sure to iterate it or nothing will happen.
     """
-    path_func = _make_path(prefix)
+    output_prefix.mkdir(exist_ok=True)
     for filepath, formdata in data.items():
         yield filepath
         output_path = path_func(filepath)

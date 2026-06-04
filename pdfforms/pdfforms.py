@@ -15,9 +15,9 @@ from .field_def import load_field_defs, save_field_defs
 
 
 def inspect_pdfs(
+    output_path: Path,
     pdf_files: Iterable[Path],
     field_defs_file: str = "fields.json",
-    prefix: str = "test/",
 ) -> Iterator[str]:
     """Inspect pdf for fillable form fields.
 
@@ -33,7 +33,7 @@ def inspect_pdfs(
     field_defs = inspect.inspect(pdf_files, field_defs)
     save_field_defs(field_defs_file, field_defs)
     test_data = _generate_test_data(pdf_files, field_defs)
-    yield from fill.fill_forms(prefix, field_defs, test_data, flatten=True)
+    yield from fill.fill_forms(output_path, field_defs, test_data, flatten=True)
 
 
 def fill_pdfs(
