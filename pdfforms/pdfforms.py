@@ -1,13 +1,15 @@
-"""
-High-level library functions to inspect and fill pdf fillable forms.
+"""High-level library functions to inspect and fill pdf fillable forms.
+
 These functions provide an programmatic interface similar to the command-line
 interface.
 
-.. note:: These functions return a generator.
+.. note:: These functions return a generator. If you don’t iterate the results, they won’t do anything.
 
-    If you don’t iterate the results, they won’t do anything.
 """
+
+from collections.abc import Callable, Iterable, Iterator
 from typing import Callable, Iterable, Iterator, Optional
+
 from . import fill, inspect, spreadsheet
 from .field_def import load_field_defs, save_field_defs
 
@@ -17,8 +19,7 @@ def inspect_pdfs(
     field_defs_file: str = "fields.json",
     prefix: str = "test/",
 ) -> Iterator[str]:
-    """
-    inspect pdf for fillable form fields
+    """Inspect pdf for fillable form fields.
 
     This is essentially the same as `pdfforms inspect` command.
 
@@ -37,15 +38,14 @@ def inspect_pdfs(
 
 def fill_pdfs(
     data_file: str,
-    sheet_name: Optional[str] = None,
-    pyexcel_library: Optional[str] = None,
+    sheet_name: str | None = None,
+    pyexcel_library: str | None = None,
     field_defs_file: str = "fields.json",
     prefix: str = "filled/",
     no_flatten: bool = False,
-    value_transforms: Optional[Iterable[Callable]] = None,
+    value_transforms: Iterable[Callable] | None = None,
 ) -> Iterator[str]:
-    """
-    fill pdf forms with data from a spreadsheet
+    """Fill pdf forms with data from a spreadsheet.
 
     This is essentially the same as `pdfforms fill` command.
 
@@ -68,12 +68,12 @@ def fill_pdfs(
 
 
 def _generate_test_data(pdf_files, field_defs):
-    "generate test data with field ids"
+    """Generate test data with field ids."""
     data = {}
     for filepath in pdf_files:
         fields = field_defs.get(filepath, {})
         data[filepath] = d = {}
         for field_id, field_def in fields.items():
-            if "Text" == field_def.get("type"):
+            if field_def.get("type") == "Text":
                 d[field_id] = field_id
     return data
