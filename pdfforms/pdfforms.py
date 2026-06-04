@@ -8,14 +8,14 @@ interface.
 """
 
 from collections.abc import Callable, Iterable, Iterator
-from typing import Callable, Iterable, Iterator, Optional
+from pathlib import Path
 
 from . import fill, inspect, spreadsheet
 from .field_def import load_field_defs, save_field_defs
 
 
 def inspect_pdfs(
-    pdf_files: Iterable[str],
+    pdf_files: Iterable[Path],
     field_defs_file: str = "fields.json",
     prefix: str = "test/",
 ) -> Iterator[str]:
